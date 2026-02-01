@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>给你的一份告白 ❤️</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    width: 420px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    color: #ff5c8a;
+}
+
+.heart {
+    font-size: 42px;
+    animation: beat 1.2s infinite;
+}
+
+.slide {
+    opacity: 0;
+    transform: translateX(50px);
+    position: absolute;
+    width: 340px;
+    left: 40px;
+    transition: all 0.8s ease;
+}
+
+.slide.active {
+    opacity: 1;
+    transform: translateX(0);
+    position: relative;
+}
+
+button {
+    margin-top: 25px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #ff5c8a;
+    color: white;
+}
+
+.choice {
+    margin-top: 20px;
+    height: 90px;
+    position: relative;
+}
+
+#noBtn {
+    background: #bbb;
+    position: absolute;
+}
+
+.heart-float {
+    position: absolute;
+    font-size: 22px;
+    animation: floatUp 1.6s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes beat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+@keyframes floatUp {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-150px) scale(1.5); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/10/09/audio_4d8c1cfa89.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>我想对你说</h1>
+    <div class="heart">❤️</div>
+
+    <div class="slide active">有些话，我在心里想了很久很久。</div>
+    <div class="slide">每一次见到你，我的心都会不自觉地加快。</div>
+    <div class="slide">我开始期待你的消息、你的笑容。</div>
+    <div class="slide">你让我的世界变得温柔又明亮。</div>
+
+    <div class="slide">
+        <strong style="font-size:22px;color:#ff5c8a;">
+            愿意和我在一起吗？
+        </strong>
+        <div class="choice">
+            <button onclick="yes()">愿意 ❤️</button>
+            <button id="noBtn">不愿意</button>
+        </div>
+    </div>
+
+    <div class="slide">
+        <h2 style="color:#ff5c8a;">今天是我最开心的一天 ❤️</h2>
+        <p>谢谢你，<br>让我有勇气去爱。</p>
+    </div>
+
+    <button id="nextBtn" onclick="nextSlide()">下一页</button>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+const nextBtn = document.getElementById("nextBtn");
+const bgm = document.getElementById("bgm");
+const noBtn = document.getElementById("noBtn");
+
+// Auto slide
+let auto = setInterval(nextSlide, 5000);
+
+function nextSlide() {
+    bgm.play();
+
+    if (current >= slides.length - 1) return;
+
+    slides[current].classList.remove("active");
+    current++;
+    slides[current].classList.add("active");
+
+    if (current === slides.length - 1) {
+        nextBtn.style.display = "none";
+        clearInterval(auto);
+    }
+}
+
+// Runaway NO button
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * 260 + "px";
+    noBtn.style.top = Math.random() * 50 + "px";
+});
+
+// YES button effect
+function yes() {
+    clearInterval(auto);
+
+    for (let i = 0; i < 35; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart-float";
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1600);
+    }
+
+    slides[current].classList.remove("active");
+    current++;
+    slides[current].classList.add("active");
+}
+</script>
+
+</body>
+</html>
